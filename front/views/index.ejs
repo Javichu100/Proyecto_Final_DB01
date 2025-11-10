@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Proyecto DX</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">AV</div>
+        <div>Agencia de Viajes</div>
+      </div>
+      <div class="side-group">
+        <div class="side-title">Menú</div>
+        <a class="side-link active" href="/">Inicio</a>
+        <% if (user) { %>
+          <a class="side-link" href="/sucursales">Sucursales</a>
+          <a class="side-link" href="/hoteles">Hoteles</a>
+          <a class="side-link" href="/vuelos">Vuelos</a>
+          <a class="side-link" href="/turistas">Turistas</a>
+          <a class="side-link" href="/reservas">Reservas</a>
+          <a class="side-link" href="/estadias">Estadías</a>
+          <% if (user && user.rol === 'ADMIN') { %>
+            <a class="side-link" href="/usuarios">Usuarios</a>
+          <% } %>
+        <% } %>
+      </div>
+    </aside>
+    <section class="main">
+      <div class="topbar">
+        <div style="flex:1"></div>
+        <% if (user) { %>
+          <div style="color:#cbd5e1;">Hola, <strong><%= user.username %></strong></div>
+          <a class="btn btn-primary" href="/logout">Salir</a>
+        <% } else { %>
+          <a class="btn btn-primary" href="/login">Login</a>
+          <a class="btn" href="/register" style="border-color:#334155;color:#e5e7eb">Registro</a>
+        <% } %>
+        <div class="avatar"></div>
+      </div>
+      <div class="content">
+        <div class="panel">
+          <h1>Proyecto - Agencia de Viajes Javi y Jesus</h1>
+          <p>Estado de conexión a BD: <strong><%= status %></strong></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
